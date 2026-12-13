@@ -1,0 +1,11 @@
+{
+  "domain": "siliconflow_tts",
+  "name": "SiliconFlow TTS",
+  "codeowners": ["@cuiyf"],
+  "config_flow": true,
+  "documentation": "https://www.siliconflow.cn/",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "1.0.0"
+}

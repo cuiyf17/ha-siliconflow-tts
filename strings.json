@@ -1,0 +1,56 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SiliconFlow text-to-speech",
+        "description": "Paste a SiliconFlow API key. The voice and model are checked with a tiny test synthesis (costs about ¥0.0001).",
+        "data": {
+          "api_key": "API key",
+          "model": "Model",
+          "voice": "Voice",
+          "speed": "Speed"
+        },
+        "data_description": {
+          "api_key": "SiliconFlow API key (starts with pk- or sk-)",
+          "model": "TTS model, e.g. FunAudioLLM/CosyVoice2-0.5B",
+          "voice": "Preset voice name, or a cloned voice id",
+          "speed": "Speech rate, 1.0 is normal"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The API key was rejected.",
+      "invalid_voice": "The model or voice was rejected.",
+      "cannot_connect": "Could not reach the SiliconFlow API.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This model and voice are already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SiliconFlow text-to-speech options",
+        "description": "Change the voice, model or speed. A tiny test synthesis validates the settings.",
+        "data": {
+          "api_key": "API key",
+          "model": "Model",
+          "voice": "Voice",
+          "speed": "Speed"
+        },
+        "data_description": {
+          "api_key": "SiliconFlow API key",
+          "model": "TTS model",
+          "voice": "Preset voice name, or a cloned voice id",
+          "speed": "Speech rate, 1.0 is normal"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The API key was rejected.",
+      "invalid_voice": "The model or voice was rejected.",
+      "cannot_connect": "Could not reach the SiliconFlow API."
+    }
+  }
+}

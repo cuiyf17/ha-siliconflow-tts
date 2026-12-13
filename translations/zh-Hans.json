@@ -1,0 +1,56 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SiliconFlow 语音合成",
+        "description": "填入硅基流动 API Key。保存时会用小样本试合成一次（约 0.0001 元）来校验密钥/音色是否可用。",
+        "data": {
+          "api_key": "API Key",
+          "model": "模型",
+          "voice": "音色",
+          "speed": "语速"
+        },
+        "data_description": {
+          "api_key": "硅基流动 API Key（pk- 或 sk- 开头）",
+          "model": "合成模型，例如 FunAudioLLM/CosyVoice2-0.5B",
+          "voice": "预置音色名，或克隆音色 ID",
+          "speed": "语速，1.0 为正常"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "API Key 被拒绝。",
+      "invalid_voice": "模型或音色被拒绝。",
+      "cannot_connect": "无法连接硅基流动接口。",
+      "unknown": "未知错误。"
+    },
+    "abort": {
+      "already_configured": "该模型 + 音色已经配置过了。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SiliconFlow 语音合成设置",
+        "description": "修改音色 / 模型 / 语速。保存时会试合成一次以校验。",
+        "data": {
+          "api_key": "API Key",
+          "model": "模型",
+          "voice": "音色",
+          "speed": "语速"
+        },
+        "data_description": {
+          "api_key": "硅基流动 API Key",
+          "model": "合成模型",
+          "voice": "预置音色名，或克隆音色 ID",
+          "speed": "语速，1.0 为正常"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "API Key 被拒绝。",
+      "invalid_voice": "模型或音色被拒绝。",
+      "cannot_connect": "无法连接硅基流动接口。"
+    }
+  }
+}
