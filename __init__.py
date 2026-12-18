@@ -8,11 +8,25 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 
-from .const import CONF_API_KEY, DOMAIN
+from .const import (
+    CONF_API_KEY,
+    CONF_VOICE,
+    DEFAULT_VOICE,
+    DOMAIN,
+    PRESET_VOICES,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
 PLATFORMS: list[Platform] = [Platform.TTS]
+
+
+def _desired_title(entry: ConfigEntry) -> str:
+    """Return the voice-labelled entry title for the current configuration."""
+    cfg = {**entry.data, **entry.options}
+    voice = str(cfg.get(CONF_VOICE) or DEFAULT_VOICE)
+    label = PRESET_VOICES.get(voice, voice)
+    return f"SiliconFlow {label.split(' · ')[0]}"
 
 
 async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> bool:
@@ -41,6 +55,10 @@ async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) ->
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up SiliconFlow TTS from a config entry."""
+    desired_title = _desired_title(entry)
+    if entry.title != desired_title:
+        hass.config_entries.async_update_entry(entry, title=desired_title)
+        _LOGGER.debug("Synchronized SiliconFlow TTS title to %s", desired_title)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
     return True

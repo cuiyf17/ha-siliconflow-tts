@@ -155,12 +155,11 @@ class SiliconFlowTTSOptionsFlow(OptionsFlow):
                 if error:
                     errors["base"] = error
                 else:
-                    label = PRESET_VOICES.get(user_input[CONF_VOICE], user_input[CONF_VOICE])
-                    new_title = f"SiliconFlow {label.split(' · ')[0]}"
-                    # One options update: keep the entry unique_id stable and
-                    # keep the API key in data only. The API key is not part of
-                    # this form; rotate it by removing/re-adding the integration.
-                    return self.async_create_entry(title=new_title, data=user_input)
+                    # One options update. The setup/update listener syncs the
+                    # entry title from the new voice; keep unique_id stable and
+                    # the API key in data only. The API key is not part of this
+                    # form; rotate it by removing/re-adding the integration.
+                    return self.async_create_entry(title="", data=user_input)
 
         return self.async_show_form(
             step_id="init",
