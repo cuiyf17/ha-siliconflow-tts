@@ -15,6 +15,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .api import SiliconFlowError, async_synthesize
 from .const import (
+    CONF_API_KEY,
     CONF_MODEL,
     CONF_SPEED,
     CONF_VOICE,
@@ -52,6 +53,10 @@ class SiliconFlowTTSEntity(TextToSpeechEntity):
         """Initialize the entity from the config entry (options win over data)."""
         self._entry = entry
         self._config: dict[str, Any] = {**entry.data, **entry.options}
+        self._api_key = str(
+            entry.data.get(CONF_API_KEY) or entry.options.get(CONF_API_KEY) or ""
+        )
+        self._config.pop(CONF_API_KEY, None)
         self._model: str = self._config.get(CONF_MODEL, DEFAULT_MODEL)
         self._voice: str = self._config.get(CONF_VOICE, DEFAULT_VOICE)
         self._speed: float = float(self._config.get(CONF_SPEED, DEFAULT_SPEED))
@@ -88,10 +93,12 @@ class SiliconFlowTTSEntity(TextToSpeechEntity):
         except (TypeError, ValueError):
             speed = self._speed
 
+        if not self._api_key:
+            raise HomeAssistantError("SiliconFlow TTS 未配置 API Key")
         try:
             audio = await async_synthesize(
                 self.hass,
-                self._config["api_key"],
+                self._api_key,
                 self._model,
                 voice,
                 speed,

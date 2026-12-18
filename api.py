@@ -10,7 +10,15 @@ import aiohttp
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .const import API_URL, CONF_MODEL, CONF_SPEED, CONF_VOICE, REQUEST_TIMEOUT, VOICE_SEPARATOR
+from .const import (
+    API_URL,
+    CONF_MODEL,
+    CONF_SPEED,
+    CONF_VOICE,
+    MAX_AUDIO_BYTES,
+    REQUEST_TIMEOUT,
+    VOICE_SEPARATOR,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -65,8 +73,15 @@ async def async_synthesize(
                 },
             )
             if resp.status != 200:
-                body = (await resp.text())[:300]
-                raise SiliconFlowError(f"HTTP {resp.status}: {body}")
+                # Do not log the response body: it can echo request/user text.
+                raise SiliconFlowError(f"HTTP {resp.status}")
+            if (
+                resp.content_length is not None
+                and resp.content_length > MAX_AUDIO_BYTES
+            ):
+                raise SiliconFlowError(
+                    f"audio response too large ({resp.content_length} bytes)"
+                )
             data = await resp.read()
     except TimeoutError as err:
         raise SiliconFlowError("timeout talking to SiliconFlow") from err
@@ -75,6 +90,8 @@ async def async_synthesize(
 
     if len(data) < 64:
         raise SiliconFlowError(f"suspiciously small audio payload ({len(data)} bytes)")
+    if len(data) > MAX_AUDIO_BYTES:
+        raise SiliconFlowError(f"audio response too large ({len(data)} bytes)")
     return data
 
 

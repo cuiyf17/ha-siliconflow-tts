@@ -9,6 +9,7 @@ CONF_SPEED = "speed"
 
 API_URL = "https://api.siliconflow.cn/v1/audio/speech"
 REQUEST_TIMEOUT = 60
+MAX_AUDIO_BYTES = 25 * 1024 * 1024
 
 DEFAULT_MODEL = "FunAudioLLM/CosyVoice2-0.5B"
 DEFAULT_VOICE = "diana"

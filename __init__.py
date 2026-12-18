@@ -8,11 +8,35 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 
-from .const import DOMAIN
+from .const import CONF_API_KEY, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
 PLATFORMS: list[Platform] = [Platform.TTS]
+
+
+async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> bool:
+    """Move the API key to data only and bump the entry version."""
+    if config_entry.version > 2:
+        _LOGGER.error(
+            "Unsupported SiliconFlow TTS config version %s", config_entry.version
+        )
+        return False
+    if config_entry.version < 2:
+        data = dict(config_entry.data)
+        options = dict(config_entry.options)
+        # Options used to win when both copies existed, so prefer that copy.
+        api_key = options.get(CONF_API_KEY) or data.get(CONF_API_KEY)
+        if api_key:
+            data[CONF_API_KEY] = api_key
+        options.pop(CONF_API_KEY, None)
+        hass.config_entries.async_update_entry(
+            config_entry, data=data, options=options, version=2
+        )
+        _LOGGER.info(
+            "Migrated SiliconFlow TTS config entry to version 2; API key is data-only"
+        )
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
